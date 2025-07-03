@@ -13,37 +13,34 @@ import { RouterModule } from '@angular/router';
         <div class="row align-items-center min-vh-100">
           <div class="col-lg-6">
             <div class="hero-content">
-              <div class="hero-badge">
-                <i class="fas fa-stars me-2"></i>Revolutionary CV Platform
-              </div>
               <h1 class="hero-title mb-4">
-                Create <span class="cosmic-text">Stunning CVs</span> & Land Your <span class="neon-text">Dream Career</span>
+                Accelerate Your <span class="cosmic-text">Career Pulse</span> & Connect with <span class="neon-text">Elite Opportunities</span>
               </h1>
               <p class="hero-subtitle mb-5">
-                Experience the future of career development with our revolutionary AI-powered CV builder and exclusive job marketplace designed for ambitious professionals.
+                Transform your professional journey with CareerPulse - the intelligent platform that connects exceptional talent with premium career opportunities through AI-powered matching and comprehensive career development tools.
               </p>
               <div class="hero-actions">
                 <a routerLink="/register" class="btn btn-primary btn-hero">
-                  <i class="fas fa-rocket me-2"></i>Begin Your Journey
+                  <i class="fas fa-rocket me-2"></i>Start Your Journey
                   <span class="btn-shimmer"></span>
                 </a>
                 <a routerLink="/jobs" class="btn btn-ghost btn-hero">
-                  <i class="fas fa-briefcase me-2"></i>Discover Opportunities
+                  <i class="fas fa-search me-2"></i>Explore Opportunities
                   <span class="btn-shimmer"></span>
                 </a>
               </div>
               <div class="hero-stats">
                 <div class="stat-item">
-                  <div class="stat-number">50K+</div>
-                  <div class="stat-label">CVs Created</div>
+                  <div class="stat-number">25K+</div>
+                  <div class="stat-label">Professionals</div>
                 </div>
                 <div class="stat-item">
-                  <div class="stat-number">15K+</div>
-                  <div class="stat-label">Jobs Matched</div>
+                  <div class="stat-number">5K+</div>
+                  <div class="stat-label">Premium Jobs</div>
                 </div>
                 <div class="stat-item">
-                  <div class="stat-number">98%</div>
-                  <div class="stat-label">Success Rate</div>
+                  <div class="stat-number">95%</div>
+                  <div class="stat-label">Match Rate</div>
                 </div>
               </div>
             </div>
@@ -53,23 +50,23 @@ import { RouterModule } from '@angular/router';
               <div class="floating-elements">
                 <div class="floating-card card-primary">
                   <div class="card-glow"></div>
-                  <i class="fas fa-file-alt"></i>
-                  <span>Professional CV</span>
+                  <i class="fas fa-heartbeat"></i>
+                  <span>Career Pulse</span>
                 </div>
                 <div class="floating-card card-secondary">
                   <div class="card-glow"></div>
                   <i class="fas fa-chart-line"></i>
-                  <span>Career Analytics</span>
+                  <span>Growth Tracking</span>
                 </div>
                 <div class="floating-card card-tertiary">
                   <div class="card-glow"></div>
-                  <i class="fas fa-handshake"></i>
-                  <span>Perfect Match</span>
+                  <i class="fas fa-users-cog"></i>
+                  <span>Smart Matching</span>
                 </div>
                 <div class="floating-card card-quaternary">
                   <div class="card-glow"></div>
                   <i class="fas fa-crown"></i>
-                  <span>Premium Features</span>
+                  <span>Elite Network</span>
                 </div>
               </div>
               <div class="hero-orbs">
@@ -88,66 +85,66 @@ import { RouterModule } from '@angular/router';
       <div class="container">
         <div class="row">
           <div class="col-12 text-center mb-5">
-            <h2 class="section-title">Powerful Features for Career Success</h2>
-            <p class="section-subtitle">Everything you need to advance your career in one intelligent platform</p>
+            <h2 class="section-title">Powerful Features for Career Acceleration</h2>
+            <p class="section-subtitle">Everything you need to elevate your professional journey and connect with elite opportunities</p>
           </div>
         </div>
         
         <div class="row g-4">
-          <!-- CV Management -->
+          <!-- Professional Profile Management -->
           <div class="col-md-6 col-lg-4">
             <div class="feature-card cv-feature">
               <div class="feature-icon">
-                <i class="fas fa-file-alt"></i>
-              </div>
-              <div class="feature-content">
-                <h5>Intelligent CV Builder</h5>
-                <p>Create professional CVs with AI-powered suggestions and industry-specific templates</p>
-                <div class="feature-actions">
-                  <a routerLink="/cv/create" class="btn btn-primary btn-sm">
-                    <i class="fas fa-plus me-2"></i>Create CV
-                  </a>
-                  <a routerLink="/cv" class="btn btn-ghost btn-sm">
-                    <i class="fas fa-folder me-2"></i>My CVs
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Job Matching -->
-          <div class="col-md-6 col-lg-4">
-            <div class="feature-card job-feature">
-              <div class="feature-icon">
-                <i class="fas fa-search"></i>
-              </div>
-              <div class="feature-content">
-                <h5>Smart Job Matching</h5>
-                <p>Discover personalized job opportunities using advanced matching algorithms</p>
-                <div class="feature-actions">
-                  <a routerLink="/jobs" class="btn btn-success btn-sm">
-                    <i class="fas fa-briefcase me-2"></i>Find Jobs
-                  </a>
-                  <a routerLink="/jobs/create" class="btn btn-ghost btn-sm">
-                    <i class="fas fa-plus me-2"></i>Post Job
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Profile Management -->
-          <div class="col-md-6 col-lg-4">
-            <div class="feature-card profile-feature">
-              <div class="feature-icon">
-                <i class="fas fa-user-circle"></i>
+                <i class="fas fa-user-graduate"></i>
               </div>
               <div class="feature-content">
                 <h5>Professional Profile</h5>
-                <p>Manage your professional identity and track your career progress</p>
+                <p>Build and maintain your comprehensive professional profile with AI-powered insights and recommendations</p>
+                <div class="feature-actions">
+                  <a routerLink="/cv/create" class="btn btn-primary btn-sm">
+                    <i class="fas fa-plus me-2"></i>Create Profile
+                  </a>
+                  <a routerLink="/cv" class="btn btn-ghost btn-sm">
+                    <i class="fas fa-folder me-2"></i>My Documents
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Elite Job Matching -->
+          <div class="col-md-6 col-lg-4">
+            <div class="feature-card job-feature">
+              <div class="feature-icon">
+                <i class="fas fa-bullseye"></i>
+              </div>
+              <div class="feature-content">
+                <h5>Elite Job Matching</h5>
+                <p>Connect with premium opportunities through intelligent matching based on your career pulse and aspirations</p>
+                <div class="feature-actions">
+                  <a routerLink="/jobs" class="btn btn-success btn-sm">
+                    <i class="fas fa-rocket me-2"></i>Find Opportunities
+                  </a>
+                  <a routerLink="/jobs/create" class="btn btn-ghost btn-sm">
+                    <i class="fas fa-plus me-2"></i>Post Position
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Career Analytics -->
+          <div class="col-md-6 col-lg-4">
+            <div class="feature-card profile-feature">
+              <div class="feature-icon">
+                <i class="fas fa-chart-bar"></i>
+              </div>
+              <div class="feature-content">
+                <h5>Career Analytics</h5>
+                <p>Track your professional growth and get actionable insights to accelerate your career trajectory</p>
                 <div class="feature-actions">
                   <a routerLink="/profile" class="btn btn-info btn-sm">
-                    <i class="fas fa-edit me-2"></i>Edit Profile
+                    <i class="fas fa-chart-line me-2"></i>View Analytics
                   </a>
                   <a routerLink="/login" class="btn btn-ghost btn-sm">
                     <i class="fas fa-sign-in-alt me-2"></i>Sign In

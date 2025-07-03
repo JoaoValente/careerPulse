@@ -84,7 +84,7 @@ import { CV } from '../../../models/interfaces';
                     <h6 class="text-primary mb-1">{{ exp.company }}</h6>
                   </div>
                   <div class="text-end">
-                    <span class="badge bg-light text-dark">
+                    <span class="badge bg-secondary text-light">
                       {{ formatDate(exp.startDate) }} - 
                       {{ exp.current ? 'Present' : formatDate(exp.endDate) }}
                     </span>
@@ -108,10 +108,10 @@ import { CV } from '../../../models/interfaces';
                     </p>
                   </div>
                   <div class="text-end">
-                    <span class="badge bg-light text-dark" *ngIf="edu.graduationYear">
+                    <span class="badge bg-secondary text-light" *ngIf="edu.graduationYear">
                       {{ edu.graduationYear }}
                     </span>
-                    <span class="badge bg-light text-dark" *ngIf="!edu.graduationYear && edu.endDate">
+                    <span class="badge bg-secondary text-light" *ngIf="!edu.graduationYear && edu.endDate">
                       {{ formatDate(edu.endDate) }}
                     </span>
                   </div>

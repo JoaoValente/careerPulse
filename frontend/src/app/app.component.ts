@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterOutlet, RouterModule, Router, NavigationEnd, NavigationStart } from '@angular/router';
+import { RouterModule, Router, NavigationEnd, NavigationStart } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from './services/auth.service';
 import { User } from './models/interfaces';
@@ -8,15 +8,16 @@ import { Subject, takeUntil, filter } from 'rxjs';
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, RouterOutlet, RouterModule, FormsModule],
+  imports: [CommonModule, RouterModule, FormsModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent implements OnInit, OnDestroy {
-  title = 'CVMatcher';
+  title = 'CareerPulse';
   currentUser: User | null = null;
   currentPageTitle = '';
   showBreadcrumb = false;
+  showNavbar = true;
   searchQuery = '';
   notificationCount = 3;
   isNavbarCollapsed = true;
@@ -72,6 +73,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
     this.currentPageTitle = routeMap[url] || 'Page';
     this.showBreadcrumb = url !== '/' && url !== '/home';
+    this.showNavbar = url !== '/' && url !== '/home';
   }
 
   logout() {
@@ -123,5 +125,35 @@ export class AppComponent implements OnInit, OnDestroy {
     } else {
       body.classList.remove('dark-mode');
     }
+  }
+
+  // Navigation helper for comprehensive route access
+  navigateToRoute(route: string, queryParams?: any) {
+    if (queryParams) {
+      this.router.navigate([route], { queryParams });
+    } else {
+      this.router.navigate([route]);
+    }
+  }
+
+  // Quick navigation methods for common actions
+  goToJobs() {
+    this.navigateToRoute('/jobs');
+  }
+
+  goToCreateCV() {
+    this.navigateToRoute('/cv/create');
+  }
+
+  goToProfile() {
+    this.navigateToRoute('/profile');
+  }
+
+  goToLogin() {
+    this.navigateToRoute('/login');
+  }
+
+  goToRegister() {
+    this.navigateToRoute('/register');
   }
 }

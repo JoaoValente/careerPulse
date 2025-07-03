@@ -102,7 +102,7 @@ import { JobPosting } from '../../../models/interfaces';
                     <h5 class="card-title mb-1">{{ job.title }}</h5>
                     <h6 class="card-subtitle text-primary mb-2">{{ job.company }}</h6>
                     <div class="job-meta">
-                      <span class="badge bg-light text-dark me-2">
+                      <span class="badge bg-secondary text-light me-2">
                         <i class="fas fa-map-marker-alt me-1"></i>{{ job.location }}
                       </span>
                       <span class="badge bg-success me-2" *ngIf="job.remote">
