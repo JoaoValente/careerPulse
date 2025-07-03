@@ -1,0 +1,128 @@
+version: '3.8'
+
+services:
+  # MongoDB
+  mongo:
+    image: mongo:7.0
+    container_name: cvmatcher-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - cvmatcher-network
+
+  # RabbitMQ
+  rabbitmq:
+    image: rabbitmq:3.12-management
+    container_name: cvmatcher-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - cvmatcher-network
+
+  # Gateway Microservice
+  gateway:
+    build:
+      context: ./backend
+      dockerfile: ./microservices/gateway/docker/Dockerfile
+    container_name: cvmatcher-gateway
+    restart: unless-stopped
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      DB_NAME: ${DB_NAME}
+      RABBITMQ_URI: amqp://guest:guest@rabbitmq:5672/
+      JWT_SECRET: ${JWT_SECRET}
+      PORT: 8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mongo
+      - rabbitmq
+    networks:
+      - cvmatcher-network
+
+  # Auth Microservice
+  auth:
+    build:
+      context: ./backend
+      dockerfile: ./microservices/auth/docker/Dockerfile
+    container_name: cvmatcher-auth
+    restart: unless-stopped
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      DB_NAME: ${DB_NAME}
+      RABBITMQ_URI: amqp://guest:guest@rabbitmq:5672/
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      - mongo
+      - rabbitmq
+    networks:
+      - cvmatcher-network
+
+  # CV Microservice
+  cv:
+    build:
+      context: ./backend
+      dockerfile: ./microservices/cv/docker/Dockerfile
+    container_name: cvmatcher-cv
+    restart: unless-stopped
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      DB_NAME: ${DB_NAME}
+      RABBITMQ_URI: amqp://guest:guest@rabbitmq:5672/
+    depends_on:
+      - mongo
+      - rabbitmq
+    networks:
+      - cvmatcher-network
+
+  # Job Microservice
+  job:
+    build:
+      context: ./backend
+      dockerfile: ./microservices/job/docker/Dockerfile
+    container_name: cvmatcher-job
+    restart: unless-stopped
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      DB_NAME: ${DB_NAME}
+      RABBITMQ_URI: amqp://guest:guest@rabbitmq:5672/
+    depends_on:
+      - mongo
+      - rabbitmq
+    networks:
+      - cvmatcher-network
+
+  # Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: cvmatcher-frontend
+    restart: unless-stopped
+    ports:
+      - "4200:80"
+    depends_on:
+      - gateway
+    networks:
+      - cvmatcher-network
+
+volumes:
+  mongo_data:
+  rabbitmq_data:
+
+networks:
+  cvmatcher-network:
+    driver: bridge

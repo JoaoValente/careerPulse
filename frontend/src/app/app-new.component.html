@@ -1,0 +1,156 @@
+<div class="app-container">
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" routerLink="/">
+        <i class="fas fa-file-alt text-primary me-2"></i>
+        CVMatcher
+      </a>
+      
+      <button 
+        class="navbar-toggler" 
+        type="button" 
+        data-bs-toggle="collapse" 
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav" 
+        aria-expanded="false" 
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/home" routerLinkActive="active">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/jobs" routerLinkActive="active">Jobs</a>
+          </li>
+          <li class="nav-item" *ngIf="currentUser">
+            <a class="nav-link" routerLink="/cv" routerLinkActive="active">My CVs</a>
+          </li>
+        </ul>
+        
+        <ul class="navbar-nav">
+          <ng-container *ngIf="currentUser; else authLinks">
+            <li class="nav-item dropdown">
+              <a 
+                class="nav-link dropdown-toggle d-flex align-items-center" 
+                href="#" 
+                id="navbarDropdown" 
+                role="button" 
+                data-bs-toggle="dropdown" 
+                aria-expanded="false">
+                <div class="user-avatar me-2">
+                  {{ currentUser.name?.charAt(0)?.toUpperCase() }}
+                </div>
+                {{ currentUser.name }}
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <li><a class="dropdown-item" routerLink="/profile">
+                  <i class="fas fa-user me-2"></i>Profile
+                </a></li>
+                <li><a class="dropdown-item" routerLink="/cv">
+                  <i class="fas fa-file-alt me-2"></i>My CVs
+                </a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#" (click)="logout()">
+                  <i class="fas fa-sign-out-alt me-2"></i>Logout
+                </a></li>
+              </ul>
+            </li>
+          </ng-container>
+          
+          <ng-template #authLinks>
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/login">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="btn btn-primary ms-2" routerLink="/register">Sign Up</a>
+            </li>
+          </ng-template>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="bg-dark text-light py-5 mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <h5><i class="fas fa-file-alt text-primary me-2"></i>CVMatcher</h5>
+          <p class="text-muted">Create professional CVs and find your dream job with our comprehensive platform.</p>
+        </div>
+        <div class="col-md-3">
+          <h6>Quick Links</h6>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-muted text-decoration-none">About Us</a></li>
+            <li><a href="#" class="text-muted text-decoration-none">Contact</a></li>
+            <li><a href="#" class="text-muted text-decoration-none">Privacy Policy</a></li>
+            <li><a href="#" class="text-muted text-decoration-none">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6>Follow Us</h6>
+          <div class="social-links">
+            <a href="#" class="text-muted me-3"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-muted me-3"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-muted me-3"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="text-muted me-3"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <p class="mb-0 text-muted">&copy; 2025 CVMatcher. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p class="mb-0 text-muted">Built with ❤️ using Angular & Go</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<style>
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding-top: 80px; /* Account for fixed navbar */
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  background: var(--primary-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+}
+
+.social-links a {
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+  color: var(--primary-color) !important;
+}
+</style>

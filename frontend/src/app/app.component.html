@@ -1,0 +1,428 @@
+<div class="app-container">
+  <!-- Revolutionary Modern Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <!-- Premium Brand -->
+      <a class="navbar-brand d-flex align-items-center" routerLink="/">
+        <div class="brand-icon me-3">
+          <i class="fas fa-rocket"></i>
+        </div>
+        <span class="gradient-text">CVMatcher</span>
+      </a>
+      
+      <!-- Mobile toggle -->
+      <button 
+        class="navbar-toggler border-0 shadow-none p-0" 
+        type="button" 
+        [class.collapsed]="isNavbarCollapsed"
+        (click)="toggleNavbar()"
+        aria-controls="navbarNav" 
+        [attr.aria-expanded]="!isNavbarCollapsed" 
+        aria-label="Toggle navigation">
+        <div class="mobile-menu-icon">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </button>
+      
+      <!-- Navigation Content -->
+      <div class="collapse navbar-collapse" id="navbarNav" [class.show]="!isNavbarCollapsed">
+        <!-- Main Navigation -->
+        <ul class="navbar-nav me-auto ms-lg-5">
+          <li class="nav-item">
+            <a class="nav-link nav-link-modern" routerLink="/home" routerLinkActive="active">
+              <i class="fas fa-home me-2"></i>
+              Dashboard
+            </a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link nav-link-modern dropdown-toggle" 
+               href="#" 
+               id="jobsDropdown" 
+               role="button" 
+               data-bs-toggle="dropdown" 
+               aria-expanded="false">
+              <i class="fas fa-briefcase me-2"></i>
+              Opportunities
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" routerLink="/jobs">
+                <i class="fas fa-search text-primary"></i>Discover Jobs
+              </a></li>
+              <li><a class="dropdown-item" routerLink="/jobs/create" *ngIf="currentUser">
+                <i class="fas fa-plus text-success"></i>Post Position
+              </a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#" *ngIf="currentUser">
+                <i class="fas fa-heart text-danger"></i>Saved Jobs
+              </a></li>
+              <li><a class="dropdown-item" href="#" *ngIf="currentUser">
+                <i class="fas fa-paper-plane text-info"></i>Applications
+              </a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown" *ngIf="currentUser">
+            <a class="nav-link nav-link-modern dropdown-toggle" 
+               href="#" 
+               id="cvDropdown" 
+               role="button" 
+               data-bs-toggle="dropdown" 
+               aria-expanded="false">
+              <i class="fas fa-user-tie me-2"></i>
+              Portfolio
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" routerLink="/cv">
+                <i class="fas fa-folder-open text-primary"></i>My CVs
+              </a></li>
+              <li><a class="dropdown-item" routerLink="/cv/create">
+                <i class="fas fa-magic text-success"></i>Create CV
+              </a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">
+                <i class="fas fa-download text-info"></i>Templates
+              </a></li>
+              <li><a class="dropdown-item" href="#">
+                <i class="fas fa-chart-line text-warning"></i>Analytics
+              </a></li>
+            </ul>
+          </li>
+        </ul>
+        
+        <!-- Right Side Actions -->
+        <div class="d-flex align-items-center gap-3">
+          <!-- Premium Search -->
+          <div class="search-container d-none d-lg-block">
+            <form class="d-flex" (ngSubmit)="performSearch()">
+              <div class="input-group search-input-group">
+                <input 
+                  type="text" 
+                  class="form-control search-input" 
+                  placeholder="Search amazing opportunities..."
+                  [(ngModel)]="searchQuery"
+                  name="searchQuery">
+                <button class="btn btn-search" type="submit">
+                  <i class="fas fa-search"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Mobile Search -->
+          <button class="btn theme-toggle d-lg-none" 
+                  type="button"
+                  data-bs-toggle="modal"
+                  data-bs-target="#mobileSearchModal">
+            <i class="fas fa-search"></i>
+          </button>
+
+          <!-- Quick Actions (Desktop) -->
+          <div class="d-none d-lg-flex align-items-center gap-2" *ngIf="currentUser">
+            <button class="btn quick-action-btn" 
+                    routerLink="/cv/create" 
+                    title="Create CV">
+              <i class="fas fa-plus"></i>
+            </button>
+            <button class="btn quick-action-btn" 
+                    routerLink="/jobs" 
+                    title="Browse Jobs">
+              <i class="fas fa-search"></i>
+            </button>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button class="btn theme-toggle" 
+                  type="button"
+                  (click)="toggleTheme()"
+                  [title]="isDarkMode ? 'Light Mode' : 'Dark Mode'">
+            <i class="fas" [class.fa-sun]="isDarkMode" [class.fa-moon]="!isDarkMode"></i>
+          </button>
+
+          <!-- Notifications -->
+          <div class="dropdown" *ngIf="currentUser">
+            <button class="btn notification-btn" 
+                    type="button"
+                    id="notificationsDropdown"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false">
+              <i class="fas fa-bell"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill notification-badge"
+                    *ngIf="notificationCount > 0">
+                {{ notificationCount }}
+              </span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end notifications-dropdown">
+              <li class="dropdown-header d-flex justify-content-between align-items-center">
+                <span>Notifications</span>
+                <button class="btn btn-link btn-sm p-0 text-primary" (click)="markNotificationsAsRead()">
+                  Mark all read
+                </button>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <a class="dropdown-item notification-item" href="#">
+                  <div class="d-flex">
+                    <div class="notification-icon" style="background: var(--primary-gradient);">
+                      <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="notification-content">
+                      <div class="notification-title">New Job Matches!</div>
+                      <div class="notification-text">5 exciting positions match your profile</div>
+                      <div class="notification-time">2 hours ago</div>
+                    </div>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item notification-item" href="#">
+                  <div class="d-flex">
+                    <div class="notification-icon" style="background: var(--success-gradient);">
+                      <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="notification-content">
+                      <div class="notification-title">CV Viewed</div>
+                      <div class="notification-text">TechCorp reviewed your application</div>
+                      <div class="notification-time">1 day ago</div>
+                    </div>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item notification-item" href="#">
+                  <div class="d-flex">
+                    <div class="notification-icon" style="background: var(--warning-gradient);">
+                      <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="notification-content">
+                      <div class="notification-title">Application Deadline</div>
+                      <div class="notification-text">Dream job application closes soon!</div>
+                      <div class="notification-time">2 days ago</div>
+                    </div>
+                  </div>
+                </a>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li class="text-center">
+                <a class="dropdown-item text-primary fw-bold" href="#">
+                  <i class="fas fa-bell me-2"></i>View All Notifications
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Premium User Menu -->
+          <div class="dropdown" *ngIf="currentUser; else authActions">
+            <a class="nav-link user-menu d-flex align-items-center" 
+               href="#" 
+               id="userDropdown" 
+               role="button" 
+               data-bs-toggle="dropdown" 
+               aria-expanded="false">
+              <div class="user-avatar me-3">
+                {{ currentUser.name ? currentUser.name.charAt(0).toUpperCase() : 'U' }}
+              </div>
+              <div class="user-info d-none d-md-block me-2">
+                <div class="user-name">{{ currentUser.name || 'User' }}</div>
+                <div class="user-email">{{ currentUser.email || '' }}</div>
+              </div>
+              <i class="fas fa-chevron-down dropdown-arrow"></i>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li class="dropdown-header">
+                <div class="d-flex align-items-center">
+                  <div class="user-avatar-large me-3">
+                    {{ currentUser.name ? currentUser.name.charAt(0).toUpperCase() : 'U' }}
+                  </div>
+                  <div>
+                    <div class="fw-bold">{{ currentUser.name || 'User' }}</div>
+                    <div class="text-muted small">{{ currentUser.email || '' }}</div>
+                  </div>
+                </div>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <a class="dropdown-item" routerLink="/profile">
+                  <i class="fas fa-user text-primary"></i>My Profile
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" routerLink="/cv">
+                  <i class="fas fa-file-alt text-success"></i>My CVs
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" routerLink="/cv/create">
+                  <i class="fas fa-magic text-info"></i>Create CV
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="#">
+                  <i class="fas fa-heart text-danger"></i>Saved Jobs
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="#">
+                  <i class="fas fa-paper-plane text-warning"></i>Applications
+                </a>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <a class="dropdown-item" href="#">
+                  <i class="fas fa-cog text-muted"></i>Settings
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="#">
+                  <i class="fas fa-headset text-muted"></i>Support
+                </a>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <a class="dropdown-item text-danger" href="#" (click)="logout()">
+                  <i class="fas fa-sign-out-alt"></i>Sign Out
+                </a>
+              </li>
+            </ul>
+          </div>
+          
+          <!-- Premium Auth Actions -->
+          <ng-template #authActions>
+            <div class="d-flex align-items-center gap-2">
+              <a class="btn btn-secondary" routerLink="/login">
+                <i class="fas fa-sign-in-alt me-2"></i>
+                Sign In
+              </a>
+              <a class="btn btn-primary" routerLink="/register">
+                <i class="fas fa-rocket me-2"></i>
+                Get Started
+              </a>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Breadcrumb Navigation -->
+  <div class="breadcrumb-section bg-light border-bottom" *ngIf="showBreadcrumb">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 py-2">
+          <li class="breadcrumb-item">
+            <a routerLink="/home" class="text-decoration-none">
+              <i class="fas fa-home me-1"></i>Home
+            </a>
+          </li>
+          <li class="breadcrumb-item active" aria-current="page">{{ currentPageTitle }}</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Loading Indicator -->
+  <div class="loading-indicator" *ngIf="isLoading">
+    <div class="loading-bar"></div>
+  </div>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Mobile Search Modal -->
+  <div class="modal fade" id="mobileSearchModal" tabindex="-1" aria-labelledby="mobileSearchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header border-0 pb-2">
+          <h5 class="modal-title fw-bold" id="mobileSearchModalLabel">
+            <i class="fas fa-search me-2 text-primary"></i>Search Jobs
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body pt-0">
+          <form (ngSubmit)="performSearch()" class="d-flex flex-column">
+            <div class="input-group mobile-search-group mb-3">
+              <input 
+                type="text" 
+                class="form-control form-control-lg" 
+                placeholder="Search jobs, companies, locations..."
+                [(ngModel)]="searchQuery"
+                name="mobileSearchQuery"
+                autofocus>
+              <button class="btn btn-primary btn-lg" type="submit" data-bs-dismiss="modal">
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+            <div class="popular-searches">
+              <h6 class="text-muted mb-2">Popular Searches:</h6>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill" 
+                        (click)="setSearchQuery('Developer')">
+                  Developer
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill" 
+                        (click)="setSearchQuery('Designer')">
+                  Designer
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill" 
+                        (click)="setSearchQuery('Remote')">
+                  Remote
+                </button>
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill" 
+                        (click)="setSearchQuery('Marketing')">
+                  Marketing
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-dark text-light py-5 mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <h5><i class="fas fa-file-alt text-primary me-2"></i>CVMatcher</h5>
+          <p class="text-muted">Create professional CVs and find your dream job with our comprehensive platform.</p>
+        </div>
+        <div class="col-md-3">
+          <h6>Quick Links</h6>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-muted text-decoration-none">About Us</a></li>
+            <li><a href="#" class="text-muted text-decoration-none">Contact</a></li>
+            <li><a href="#" class="text-muted text-decoration-none">Privacy Policy</a></li>
+            <li><a href="#" class="text-muted text-decoration-none">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6>Follow Us</h6>
+          <div class="social-links">
+            <a href="#" class="text-muted me-3"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-muted me-3"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-muted me-3"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="text-muted me-3"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <p class="mb-0 text-muted">&copy; 2025 CVMatcher. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p class="mb-0 text-muted">Built with ❤️ using Angular & Go</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Action Button (Mobile) -->
+  <button class="btn btn-floating d-md-none" 
+          *ngIf="currentUser" 
+          routerLink="/cv/create"
+          title="Create CV">
+    <i class="fas fa-plus"></i>
+  </button>
+</div>
